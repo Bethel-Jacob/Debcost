@@ -115,51 +115,77 @@ export default function AboutPage() {
 
 
       {/* Professional Experience */}
-      <section className="section">
+           {/* Career Experience */}
+      <section className="section career-section">
         <div className="shell">
-          <SectionHeading
-            eyebrow="Working relationships"
-            title={
-              <>
-                A practice shaped on site
-                <br />
-                and at the table.
-              </>
-            }
-          />
+          <div className="career-heading">
+            <span className="eyebrow">Career experience</span>
+            <h2>
+              A practice shaped on site
+              <br />
+              and at the table.
+            </h2>
+          </div>
 
-          <div className="timeline">
+          <div className="career-list">
             {[
-              [
-                "1995–2003",
-                "Facilities & Maintenance Manager",
-                "Built on operational understanding of occupied buildings and whole-life cost.",
-              ],
-              [
-                "2003–2010",
-                "Quantity Surveyor",
-                "Developed measurement, tendering, valuation, and final-account expertise.",
-              ],
-              [
-                "2010–2017",
-                "Managing Consultant",
-                "Led multi-disciplinary advice across residential and institutional projects.",
-              ],
-              [
-                "2017–Today",
-                "Debcost Nigeria",
-                "Independent commercial guidance from early planning through completion.",
-              ],
-            ].map(([year, title, copy]) => (
-              <article key={year}>
-                <span>{year}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
+              {
+                year: "2008–2009",
+                role: "Facilities / Maintenance Manager",
+                company: "Lead British International School, Abuja",
+                details:
+                  "BOQs, project supervision, maintenance, procurement, and campus upkeep.",
+              },
+              {
+                year: "2008",
+                role: "Quantity Surveyor",
+                company: "SCI Nigeria Limited, Abuja",
+                details:
+                  "Interim valuations, BOQs, variations, claims, and contract negotiations.",
+              },
+              {
+                year: "2007–2008",
+                role: "Managing Consultant",
+                company: "Debcost Nigeria Limited, Abuja",
+                details:
+                  "Bid preparation, contract documentation, and formal execution.",
+              },
+              {
+                year: "2006–2007",
+                role: "Consultant Quantity Surveyor",
+                company: "Project Cost Limited, Abuja",
+                details:
+                  "Cost planning, forecasting, valuations, procurement, and site oversight.",
+              },
+              {
+                year: "2004–2006",
+                role: "Cost Estimator",
+                company: "BQ Consultant, Lagos",
+                details:
+                  "Tender evaluation and bills of quantities preparation.",
+              },
+              {
+                year: "1996–2003",
+                role: "Quantity Surveying & Property Roles",
+                company: "Abuja, Lagos & surrounding areas",
+                details:
+                  "Valuations, maintenance inspections, BOQs, dilapidation schedules, and site supervision.",
+              },
+            ].map((item) => (
+              <article className="career-row" key={item.year + item.role}>
+                <span className="career-year">{item.year}</span>
+
+                <div className="career-position">
+                  <h3>{item.role}</h3>
+                  <span>{item.company}</span>
+                </div>
+
+                <p className="career-description">{item.details}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
-    </>
+      </>
   );
 }

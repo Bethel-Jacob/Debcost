@@ -1,154 +1,219 @@
 
 import { useState } from "react";
 import {
+  ArrowRight,
   CheckCircle2,
+  ExternalLink,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
 } from "lucide-react";
 import type { FormEvent } from "react";
-import { PageHero } from "../components/PageHero";
 
 export function ContactPage() {
-  const [sent, setSent] = useState(false);
+  const [prepared, setPrepared] = useState(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
-    event.currentTarget.reset();
+    setPrepared(true);
   }
 
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title="Let’s bring clarity to your project."
-        copy="Tell us what you are planning, where the project stands, and what decision you need to make next."
-      />
-
-      <section className="section">
+      <section className="section contact-section">
         <div className="shell contact-grid">
-          <div>
-            <span className="eyebrow">Choose a channel</span>
+
+          {/* LEFT: CONTACT INFORMATION */}
+          <div className="contact-info">
+            <span className="eyebrow">Start a conversation</span>
+
             <h2>Choose the channel that suits you.</h2>
-            <p>
-              For a useful first conversation, share the project location,
-              current stage, approximate size, and the support you need.
+
+            <p className="contact-intro">
+              For the quickest start, share the project type, location,
+              current stage and the service you may need.
             </p>
 
             <div className="contact-methods">
-              <a href="tel:+2348067364403">
+
+              <a href="tel:+2348067364403" className="contact-method">
                 <Phone />
                 <span>
-                  <strong>Call the practice</strong>
-                  +234 806 736 4403
+                  <strong>Call us</strong>
+                  <small>0806 736 4403</small>
                 </span>
+                <ArrowRight className="contact-method__arrow" />
               </a>
 
-              <a href="mailto:debbyolamidee@gmail.com">
+              <a
+                href="mailto:debbyolamidee@gmail.com"
+                className="contact-method"
+              >
                 <Mail />
                 <span>
-                  <strong>Send an email</strong>
-                  debbyolamidee@gmail.com
+                  <strong>Email</strong>
+                  <small>debbyolamidee@gmail.com</small>
                 </span>
+                <ArrowRight className="contact-method__arrow" />
               </a>
 
-              <a href="https://wa.me/2348067364403">
+              <a
+                href="https://wa.me/2348067364403"
+                target="_blank"
+                rel="noreferrer"
+                className="contact-method"
+              >
                 <MessageCircle />
                 <span>
                   <strong>WhatsApp</strong>
-                  Start a direct conversation
+                  <small>Start a chat</small>
                 </span>
+                <ExternalLink className="contact-method__arrow" />
               </a>
 
-              <div>
+              <div className="contact-method">
                 <MapPin />
                 <span>
-                  <strong>Office address</strong>
-                  Phase 4, Kubwa, Abuja
+                  <strong>Location</strong>
+                  <small>Phase 4, Kubwa, Abuja</small>
                 </span>
               </div>
+
+            </div>
+
+            <div className="contact-note">
+              This release does not send or store form data. Use email,
+              phone, or WhatsApp to deliver your enquiry.
             </div>
           </div>
 
+          {/* RIGHT: PROJECT ENQUIRY FORM */}
           <div className="contact-form-wrap">
-            {sent ? (
-              <div className="success-message">
-                <CheckCircle2 />
-                <span className="eyebrow">Message received</span>
-                <h2>Thank you for the brief.</h2>
-                <p>
-                  We'll review your note and respond within one business day.
-                </p>
-                <button
-                  className="button button--dark"
-                  onClick={() => setSent(false)}
-                >
-                  Send another message
-                </button>
+            <span className="eyebrow">Project enquiry</span>
+
+            <h2>Tell us what you need.</h2>
+
+            <p className="contact-form-intro">
+              Fields marked with * are required.
+            </p>
+
+            <form className="contact-form" onSubmit={submit}>
+              <div className="form-grid">
+
+                <label>
+                  Full name <span>*</span>
+                  <input
+                    required
+                    name="name"
+                    placeholder="Your full name"
+                  />
+                </label>
+
+                <label>
+                  Organisation
+                  <input
+                    name="organisation"
+                    placeholder="Your organisation"
+                  />
+                </label>
+
+                <label>
+                  Email address <span>*</span>
+                  <input
+                    required
+                    type="email"
+                    name="email"
+                    placeholder="name@example.com"
+                  />
+                </label>
+
+                <label>
+                  Phone / WhatsApp
+                  <input
+                    name="phone"
+                    type="tel"
+                    placeholder="+234"
+                  />
+                </label>
+
+                <label>
+                  Service needed <span>*</span>
+                  <select required name="service" defaultValue="">
+                    <option value="" disabled>
+                      Choose a service
+                    </option>
+                    <option>Cost planning & control</option>
+                    <option>Bills of quantities</option>
+                    <option>Valuation</option>
+                    <option>Contract administration</option>
+                    <option>Project management</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+
+                <label>
+                  Project type
+                  <select name="projectType" defaultValue="">
+                    <option value="" disabled>
+                      Choose project type
+                    </option>
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                    <option>Industrial</option>
+                    <option>Institutional</option>
+                    <option>Infrastructure</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+
+                <label className="full">
+                  Project location
+                  <input
+                    name="location"
+                    placeholder="Where is the project located?"
+                  />
+                </label>
+
+                <label className="full">
+                  Project summary <span>*</span>
+                  <textarea
+                    required
+                    name="summary"
+                    rows={5}
+                    placeholder="Briefly describe the project and the decision you need help with."
+                  />
+                </label>
+
               </div>
-            ) : (
-              <form className="contact-form" onSubmit={submit}>
-                <span className="eyebrow">Tell us what you need</span>
 
-                <div className="form-grid">
-                  <label>
-                    Full name
-                    <input required name="name" placeholder="Your name" />
-                  </label>
+              <label className="contact-consent">
+                <input type="checkbox" required />
+                <span>
+                  I understand this prototype validates my details but
+                  does not send or store them. <span>*</span>
+                </span>
+              </label>
 
-                  <label>
-                    Organisation
-                    <input name="organisation" placeholder="Company or client" />
-                  </label>
+              <button
+                className="button button--primary contact-submit"
+                type="submit"
+              >
+                Prepare enquiry <ArrowRight size={16} />
+              </button>
 
-                  <label>
-                    Email address
-                    <input
-                      required
-                      type="email"
-                      name="email"
-                      placeholder="name@company.com"
-                    />
-                  </label>
+              {prepared && (
+                <p className="contact-prepared" role="status">
+                  <CheckCircle2 size={16} />
+                  Your details have been validated. This prototype does
+                  not send or store your enquiry. Please use the contact
+                  channels provided.
+                </p>
+              )}
 
-                  <label>
-                    Phone number
-                    <input name="phone" placeholder="+234" />
-                  </label>
-
-                  <label className="full">
-                    Service needed
-                    <select name="service" defaultValue="">
-                      <option value="" disabled>
-                        Select a service
-                      </option>
-                      <option>Cost planning & control</option>
-                      <option>Bills of quantities</option>
-                      <option>Valuation</option>
-                      <option>Contract administration</option>
-                      <option>Other</option>
-                    </select>
-                  </label>
-
-                  <label className="full">
-                    Project brief
-                    <textarea
-                      required
-                      name="message"
-                      rows={5}
-                      placeholder="Project location, stage, size, and the decision you need to make..."
-                    />
-                  </label>
-                </div>
-
-                <button className="button button--primary" type="submit">
-                  Send project brief <span>→</span>
-                </button>
-              </form>
-            )}
+            </form>
           </div>
+
         </div>
       </section>
     </>
