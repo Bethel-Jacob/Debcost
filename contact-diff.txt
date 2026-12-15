@@ -1,0 +1,23 @@
+﻿diff --git a/src/pages/ContactPage.tsx b/src/pages/ContactPage.tsx
+index 6e1973a..8afc19e 100644
+--- a/src/pages/ContactPage.tsx
++++ b/src/pages/ContactPage.tsx
+@@ -168,15 +168,15 @@ export function ContactPage() {
+                 </label>
+ 
+                 <label className="full">
+-                  Project location
++                  Project Location
+                   <input
+                     name="location"
+-                    placeholder="Where is the project located?"
++                    placeholder="Where is the Project Located?"
+                   />
+                 </label>
+ 
+                 <label className="full">
+-                  Project summary <span>*</span>
++                  Project Summary <span>*</span>
+                   <textarea
+                     required
+                     name="summary"
