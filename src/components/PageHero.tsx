@@ -30,10 +30,6 @@ export function PageHero({
           <h1>{title}</h1>
           <p>{copy}</p>
         </div>
-
-        <Link to="/contact">
-          Start a conversation <span>→</span>
-        </Link>
       </div>
     </section>
   );
