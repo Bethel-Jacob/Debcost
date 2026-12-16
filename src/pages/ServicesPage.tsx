@@ -8,27 +8,27 @@ const processSteps = [
   {
     number: '01',
     title: 'Initial consultation',
-    copy: 'Confirm the decision, scope, available information, and required level of certainty.',
+    copy: 'We discuss the project, stage, priorities, and immediate questions.',
   },
   {
     number: '02',
     title: 'Information review',
-    copy: 'Build an evidence-based picture of quantities, cost, progress, and risk.',
+    copy: 'We assess drawings, scope, programme, and available commercial records.',
   },
   {
     number: '03',
     title: 'Proposal & appointment',
-    copy: 'Present options clearly, with assumptions and commercial consequences visible.',
+    copy: 'You receive a clear service scope, deliverables, and fee basis.',
   },
   {
     number: '04',
     title: 'Delivery & reporting',
-    copy: 'Keep the position current as the design, procurement, and construction evolve.',
+    copy: 'Advice is documented, explained, and updated at agreed milestones.',
   },
 ]
 
 const questions = [
-  'When should I engage a quantity surveyor?',
+  'When should I appoint a quantity surveyor?',
   'What information is needed to get started?',
   'Do you support projects outside Abuja?',
   'How is confidential project information handled?',
@@ -38,16 +38,17 @@ export function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
+        eyebrow="Our Services"
         title="Control the cost. Strengthen the outcome."
-        copy="Specialist quantity surveying support, explained in practical terms and scaled to the decisions your project needs."
+        copy="Clear scope, sound measurement, and disciplined reporting—tailored to the decisions your project needs to make."
       />
 
       {/* Full Service Catalogue */}
       <section className="section service-catalogue">
         <div className="shell">
           <div className="catalogue-heading">
-            <span className="eyebrow">Our services</span>
+            <span className="eyebrow">Full service catalogue</span>
+
             <h2>
               Specialist support,
               <br />
@@ -55,17 +56,22 @@ export function ServicesPage() {
               <br />
               terms.
             </h2>
+
+            
           </div>
 
           <div className="service-list">
-            {services.map(({ id, title, summary, details, icon: Icon }) => (
+            {services.map(({ id, title, summary, details, icon: Icon }, index) => (
               <article className="service-row" key={id}>
                 <div className="icon-tile">
                   <Icon size={19} />
                 </div>
 
-                <div className="service-row__main">
-                  <span className="eyebrow">Service</span>
+                <div className="service-row__content">
+                  <span className="eyebrow">
+                    Service {String(index + 1).padStart(2, '0')}
+                  </span>
+
                   <h3>{title}</h3>
                   <p>{summary}</p>
                 </div>
@@ -104,7 +110,7 @@ export function ServicesPage() {
 
             <p>
               Every appointment is scoped around the project stage,
-              available information, and the level of support required.
+              available information, and decisions that need to be made.
             </p>
           </div>
 

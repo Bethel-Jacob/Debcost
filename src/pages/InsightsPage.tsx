@@ -1,5 +1,5 @@
 
-import { ArrowRight, X } from 'lucide-react'
+import { ArrowRight, Clock } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHero } from '../components/PageHero'
@@ -27,13 +27,13 @@ export function InsightsPage() {
       <PageHero
         eyebrow="Insights"
         title="Useful thinking for better project decisions."
-        copy="Short, practical notes on cost planning, procurement, valuation, and the commercial questions that shape delivery."
+        copy="Clear explanations of cost management, procurement, valuation, and the commercial details that shape a successful project."
       />
 
       <section className="section">
         <div className="shell insight-layout">
           <aside>
-            <span className="eyebrow">Latest articles</span>
+            <span className="eyebrow">Latest notes</span>
             <h2>Choose an insight to read.</h2>
 
             {insights.map((article) => (
@@ -46,9 +46,9 @@ export function InsightsPage() {
                 onClick={() => choose(article.id)}
                 key={article.id}
               >
-                <span>{article.category}</span>
-                {article.title}
+                <strong>{article.title}</strong>
                 <ArrowRight size={15} />
+                <span>{article.category} · {article.readTime}</span>
               </button>
             ))}
           </aside>
@@ -56,13 +56,11 @@ export function InsightsPage() {
           <article className="article-panel" key={active.id}>
             <div className="article-panel__meta">
               <span>{active.category}</span>
-              <span>{active.readTime}</span>
-              <button
-                onClick={() => setSelected(insights[0].id)}
-                aria-label="Close article"
-              >
-                <X size={17} />
-              </button>
+              <i />
+              <span className="read-time">
+                <Clock size={13} />
+                {active.readTime}
+              </span>
             </div>
 
             <h1>{active.title}</h1>
@@ -71,8 +69,6 @@ export function InsightsPage() {
             {active.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-
-            
 
             <div className="insight-contact">
               <p>

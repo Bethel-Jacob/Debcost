@@ -1,19 +1,21 @@
-
 import {
+  ArrowRight,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Logo } from "./Logo";
 import { site } from "../data/site";
 
 export function Footer() {
+  const { pathname } = useLocation();
   const whatsappNumber = "2348067364403";
 
   return (
     <>
+      {pathname !== "/contact" && (
       <section className="closing-cta">
         <div className="shell closing-cta__inner">
           <div>
@@ -25,7 +27,7 @@ export function Footer() {
 
           <div className="button-row">
             <Link className="button button--light" to="/contact">
-              Request a consultation <span>→</span>
+              Request a consultation <ArrowRight size={15} />
             </Link>
 
             <a
@@ -39,6 +41,7 @@ export function Footer() {
           </div>
         </div>
       </section>
+      )}
 
       <footer className="site-footer">
         <div className="shell footer-grid">
@@ -48,7 +51,7 @@ export function Footer() {
             <p>{site.description}</p>
 
             <span>
-              <MapPin size={15} /> Abuja, Nigeria
+              <MapPin size={15} /> Kubwa, Abuja
             </span>
           </div>
 
@@ -67,6 +70,7 @@ export function Footer() {
             <Link to="/services">Bills of quantities</Link>
             <Link to="/services">Tender evaluation</Link>
             <Link to="/services">Contract administration</Link>
+            <Link to="/services">Project oversight</Link>
           </div>
 
           <div>

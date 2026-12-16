@@ -1,5 +1,4 @@
-
-import { Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { Logo } from './Logo'
@@ -52,7 +51,7 @@ export function Header() {
           ))}
 
           <NavLink className="button button--primary nav-cta" to="/contact">
-            Request a consultation <span>→</span>
+            Request a consultation <ArrowRight size={15} />
           </NavLink>
         </nav>
 
