@@ -1027,6 +1027,7 @@ p {
 .credential-details .credential-item {
   min-height: 105px;
   padding: 20px 24px;
+  display: grid;
   background: var(--white);
   border-bottom: 1px solid var(--line);
 }
@@ -3136,4 +3137,66 @@ background: var(--wine);
   padding: 0;
   line-height: 1.5;
   text-align: left;
+}
+/* FIX: hidden mobile menu links */
+@media (max-width: 900px) {
+  .nav-links > a:not(.button) {
+    transform: none;
+  }
+}
+.credential-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.credential-item {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .credential-details {
+    grid-template-columns: 1fr;
+  }
+}
+.about-portrait {
+  position: relative;
+}
+
+.about-portrait > span {
+  position: absolute;
+  left: 24px;
+  right: 0;
+  bottom: 24px;
+  z-index: 2;
+  border-left: 0;
+}
+
+.about-portrait::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 6px;
+  width: 20%;
+  height: 100px;
+  background: #7f1d3f; /* use your brand maroon */
+  z-index: 1;
+}
+.about-portrait {
+  isolation: isolate;
+}
+
+.about-portrait::before {
+  z-index: 0;
+}
+
+.about-portrait > img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(100% - 24px);
+  margin: 0 0 24px 24px;
+}
+
+.about-portrait > span {
+  z-index: 2;
 }

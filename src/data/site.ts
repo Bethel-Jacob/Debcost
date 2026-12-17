@@ -12,7 +12,7 @@ import {
 export const services = [
   {
     id: 'boq',
-    number: 'SERVICE 01',
+    number: '01',
     title: 'Bills of Quantities & Procurement',
 
     // Homepage — Our Expertise
@@ -33,7 +33,7 @@ export const services = [
   },
   {
     id: 'contracts',
-    number: 'SERVICE 02',
+    number: '02',
     title: 'Tender & Contract Administration',
 
     homeSummary:
@@ -52,7 +52,7 @@ export const services = [
   },
   {
     id: 'planning',
-    number: 'SERVICE 03',
+    number: '03',
     title: 'Cost Planning & Control',
 
     homeSummary:
@@ -71,7 +71,7 @@ export const services = [
   },
   {
     id: 'valuations',
-    number: 'SERVICE 04',
+    number: '04',
     title: 'Valuations, Variations & Claims',
 
     homeSummary:
@@ -90,7 +90,7 @@ export const services = [
   },
   {
     id: 'property',
-    number: 'SERVICE 05',
+    number: '05',
     title: 'Property & Estate Valuation',
 
     homeSummary:
@@ -109,7 +109,7 @@ export const services = [
   },
   {
     id: 'oversight',
-    number: 'SERVICE 06',
+    number: '06',
     title: 'Site & Facilities Oversight',
 
     homeSummary:

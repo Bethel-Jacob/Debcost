@@ -5,7 +5,7 @@ import { PageHero } from "../components/PageHero";
 const credentials = [
   {
     id: "01",
-    details: "Registered Surveyor (RQS)",
+    details: "Registered Quantity Surveyor (RQS)",
   },
   {
     id: "02",

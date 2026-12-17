@@ -10,6 +10,7 @@ import {
   Phone,
 } from "lucide-react";
 import type { FormEvent } from "react";
+import { PageHero } from "../components/PageHero";
 
 export function ContactPage() {
   const [prepared, setPrepared] = useState(false);
@@ -20,6 +21,10 @@ export function ContactPage() {
   }
 
   return (
+    <>
+    <PageHero eyebrow="Contact" title="Let's bring clarity to your project."
+    copy="Tell us what you are planning, where the project stands,
+    and the commercial question you need to answer" />
     <section className="section contact-section">
       <div className="shell contact-grid">
 
@@ -192,5 +197,6 @@ export function ContactPage() {
 
       </div>
     </section>
+    </>
   );
 }

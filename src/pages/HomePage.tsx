@@ -66,21 +66,39 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="shell">
-          <SectionHeading eyebrow="Representative experience" title={<>Across the built<br />environment.</>} copy="Experience spans consultancy, contracting, and institutional settings. Specific project details remain private until publication is approved." />
-          <div className="sector-grid">
-  {sectors.map((sector) => (
-    <article key={sector.number}>
-      <span>{sector.number}</span>
-      <Building2 size={22} strokeWidth={1.5} />
-      <h3>{sector.title}</h3>
-      <p>{sector.copy}</p>
-    </article>
-  ))}
-</div>
-</div>
-      </section>
+     <section className="section">
+  <div className="shell">
+    <SectionHeading
+      eyebrow="Representative experience"
+      title={<>Across the built<br />environment.</>}
+      copy="Experience spans consultancy, contracting, and institutional settings. Specific project details remain private until publication is approved."
+    />
+
+    <div className="sector-grid">
+      {sectors.map((sector) => (
+        <article key={sector.number}>
+          <span>{sector.number}</span>
+          <Building2 size={22} strokeWidth={1.5} />
+          <h3>{sector.title}</h3>
+          <p>{sector.copy}</p>
+        </article>
+      ))}
+    </div>
+
+    <div className="reference-note">
+      <div>
+        <ShieldCheck size={20} />
+        <span>
+          <strong>References available on request</strong>
+          Client confidentiality matters. Approved project references and testimonials can be shared where appropriate to the enquiry.
+        </span>
+      </div>
+      <Link to="/contact">
+        Start a conversation <ArrowRight size={14} />
+      </Link>
+    </div>
+  </div>
+</section>
 
       
       <section className="section section--insights">
